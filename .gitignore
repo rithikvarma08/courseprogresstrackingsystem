@@ -1,0 +1,32 @@
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# --- Backend (Maven/Java) ---
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/mvnw
+backend/mvnw.cmd
+backend/*.log
+backend/.factorypath
+backend/.project
+backend/.settings/
+backend/.classpath
+
+# --- Frontend (Node/Vite) ---
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+frontend/*.log
+frontend/.vite/
+
+# --- Database / Temporary ---
+*.db
+*.sqlite
+*.tmp
+logs/
+temp/
