@@ -2,36 +2,31 @@
 
 A modern, full-stack application designed to track learning progress, manage courses, and provide detailed analytics for students and administrators.
 
-## 🚀 Features
-- **Interactive Dashboard**: Track hours spent, courses in progress, and module completion.
-- **Course Management**: Detailed module-level tracking.
-- **Role-Based Access**: Separate experiences for Students and Administrators.
-- **Analytics**: Visualized learning patterns using Chart.js.
-- **Modern UI**: Dark-themed, premium design built with Vite and Tailwind CSS.
+## 🚀 Key Features
+- **Real-Time Study Tracking**: Heartbeat-based time logging (every 60 seconds) that updates the dashboard graph within 1-2 minutes.
+- **Interactive Dashboard**: High-fidelity line charts for weekly engagement and pulse metrics.
+- **Granular Progress**: Video-level completion tracking (fallback to module-level for text courses).
+- **Role-Based Access**: Separate specialized dashboards for Students and Administrators.
+- **Modern UI**: Dark-themed, premium design built with React, Vite and Tailwind CSS.
 
 ## 🛠️ Technology Stack
-- **Backend**: Java 25, Spring Boot 4.0.5, Spring Security, JWT, Hibernate, H2 Database.
+- **Backend**: Java 25, Spring Boot 4.0.5, Spring Security, JWT, Hibernate, **PostgreSQL**.
 - **Frontend**: Vite, React 19, Tailwind CSS 4, Axios, Chart.js.
 
 ## 📋 Prerequisites
 - **Java**: JDK 25 or higher.
 - **Node.js**: LTS version recommended.
-- **Maven**: (Provided via `./mvnw` wrapper).
+- **Database**: PostgreSQL (Ensure `learnflow_db` exists).
 
 ## 🏃 Getting Started
 
-### 1. Set Up Environment Variables
-Ensure your `JAVA_HOME` is correctly set to the root of your JDK 25 installation.
-
-**PowerShell (Current Session):**
-```powershell
-$env:JAVA_HOME = "C:\Program Files\Java\jdk-25.0.2"
+### 1. Database Setup
+Ensure you have a local PostgreSQL instance running. 
+Create the database:
+```sql
+CREATE DATABASE learnflow_db;
 ```
-
-**Permanent (Windows):**
-```powershell
-setx JAVA_HOME "C:\Program Files\Java\jdk-25.0.2"
-```
+Defaults: Username `postgres`, Password `postgres`.
 
 ### 2. Run the Backend
 Navigate to the `backend` directory and start the Spring Boot application.
@@ -42,23 +37,22 @@ cd backend
 The API will be available at `http://localhost:8081`.
 
 ### 3. Run the Frontend
-Navigate to the `frontend` directory, install dependencies, and start the development server.
+Navigate to the `frontend` directory and start the development server.
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-The application will be accessible at `http://localhost:5173`.
 
 ## 🔐 Default Credentials
-The database is pre-seeded with the following test accounts:
+The application seeds these accounts on the first run:
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
 | **Student** | `student@coursetrack.com` | `Student@123` |
-| **Admin** | `admin@coursetrack.com` | `Admin@123` |
+| **Admin** | `admin@learnflow.com` | `admin123` |
 
 ## 📁 Project Structure
-- `backend/`: Spring Boot Java application.
-- `frontend/`: Vite + Tailwind CSS frontend application.
-- `README.md`: This documentation.
+- `backend/`: Spring Boot Java application (API, Security, Persistence).
+- `frontend/`: React + Vite application (Dashboard, Catalog, Video Tracking).
+- `.gitignore`: Unified repository exclusion rules.
