@@ -9,16 +9,16 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
+    "@vitejs/plugin-react": "^6.0.1",
     "autoprefixer": "^10.4.27",
-    "axios": "^1.15.0",
-    "chart.js": "^4.5.1",
     "postcss": "^8.5.9",
     "tailwindcss": "^4.2.2",
     "vite": "^8.0.4"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.2.2",
-    "@vitejs/plugin-react": "^6.0.1",
+    "axios": "^1.15.0",
+    "chart.js": "^4.5.1",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
   }
